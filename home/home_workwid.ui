@@ -467,6 +467,7 @@
          <font>
           <family>微软雅黑</family>
           <pointsize>16</pointsize>
+          <weight>75</weight>
           <bold>true</bold>
          </font>
         </property>
@@ -641,22 +642,6 @@
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
-       <widget class="QCheckBox" name="vrefCheck">
-        <property name="font">
-         <font>
-          <family>微软雅黑</family>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
-        <property name="text">
-         <string>外购参考电源</string>
-        </property>
-        <property name="checked">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
       <item row="2" column="0">
        <widget class="QPushButton" name="readBtn">
         <property name="minimumSize">
@@ -718,6 +703,20 @@
         <property name="text">
          <string>清始端箱电能</string>
         </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="verfBox">
+        <item>
+         <property name="text">
+          <string>RK9901</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>YP2012</string>
+         </property>
+        </item>
        </widget>
       </item>
      </layout>

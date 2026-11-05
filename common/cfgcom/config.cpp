@@ -28,7 +28,7 @@ Cfg *Cfg::bulid()
 
 int Cfg::initAddr()
 {
-    item->vref = read("vref", false,"BusbarSys").toBool();
+    item->vref = read("vref", false,"BusbarSys").toInt();
 //    item->temCheck = read("temcheck", true,"Sys").toBool();
 //    item->macCheck = read("maccheck" , 1).toInt();
     return read("addr", 1,"BusbarSys").toInt();

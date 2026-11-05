@@ -8,6 +8,7 @@
 Dev_Source::Dev_Source(QObject *parent) : Dev_SiRtu(parent)
 {
     mRk = new Rk_Serial(this);
+    mYp = new Yp_Serial(this);
     mDev = sDataPacket::bulid()->getDev(0);
     init();
     QTimer::singleShot(850,this,SLOT(initFunSlot()));
@@ -25,6 +26,7 @@ void Dev_Source::initFunSlot()
 {
     setModbus(0);
     mRk->init(mItem->coms.source);
+    mYp->init(mItem->coms.source);
 }
 
 void Dev_Source::init()
@@ -87,6 +89,32 @@ bool Dev_Source::readRk9901()
     return ret;
 }
 
+bool Dev_Source::readYp2012()
+{
+    sYpItem ypIt;
+    mItem->coms.source->setBaudRate(9600);
+    bool ret = mYp->readPacket(ypIt);
+    if(ret) {
+        sObjData *obj = &(mDev->line);
+        for(int i=0; i<9; ++i) {
+            obj->vol.value[i] = ypIt.vol / 100;
+            obj->cur.value[i] = ypIt.cur;
+            obj->pow[i] = ypIt.pow / 1000;
+            obj->hz[i] = ypIt.hz / 1000;
+            obj->pf[i] = ypIt.pf * 100/ 1000;
+//            qDebug().nospace() << "vol=" << obj->vol.value[i] << " cur=" << obj->cur.value[i]
+//                               << " pow=" << obj->pow[i] << " pf=" << obj->pf[i]
+//                               << " hz=" << obj->hz[i];
+        }
+        obj->size = 3;
+    } else {
+        QString str = tr("比对源YP2012数据读取失败，质检结束");
+        mPacket->updatePro(str, ret);
+    }
+
+    return ret;
+}
+
 bool Dev_Source::readSiPdu()
 {
     bool ret = true;
@@ -106,11 +134,10 @@ bool Dev_Source::readSiPdu()
 bool Dev_Source::read()
 {
     bool ret = false;
-    // if(mItem->vref) {
+    if(mItem->vref==0) {
         ret = readRk9901();
-    // }
-//    else {
-//        ret = readSiPdu();
-//    }
+    }else if(mItem->vref==1){
+        ret = readSiPdu();
+    }
     return ret;
 }

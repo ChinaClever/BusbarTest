@@ -191,7 +191,7 @@ struct sCfgItem
     ushort currentNum;
     bool eleCheck;
     bool temCheck;
-    bool vref;
+    int vref;
     bool printer;
     bool macprinter;
     uchar macCheck;

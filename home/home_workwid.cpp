@@ -44,7 +44,7 @@ void Home_WorkWid::createWid()
     mItem->addr = Cfg::bulid()->initAddr();
     Cfg::bulid()->initPrint();
     ui->addrSpin->setValue(mItem->addr);
-    ui->vrefCheck->setChecked(mItem->vref);
+    ui->verfBox->setCurrentIndex(mItem->vref);
     //    ui->temCheck->setChecked(mItem->temCheck);
 
     //    ui->guideCheck->setChecked(mItem->macCheck?true:false);
@@ -214,10 +214,8 @@ void Home_WorkWid::on_setBtn_clicked()
 {
 //    mSetDlg->initCntLab();
 //    mSetDlg->exec();
-    mItem->vref = ui->vrefCheck->isChecked();
-    QString str = ui->vrefCheck->isChecked()?tr("设置选用外购参考电源成功"):tr("设置取消外购参考电源成功");
+    mItem->vref = ui->verfBox->currentIndex();
     Cfg::bulid()->setAddr(mItem->addr);
-    MsgBox::information(this, str);
 
 }
 
@@ -237,7 +235,7 @@ bool Home_WorkWid::initSerial()
     sSerial *coms = &(mItem->coms);
     mDev->id = ui->addrSpin->value();
     mItem->eleCheck = ui->eleCheck->isChecked();
-    mItem->vref = ui->vrefCheck->isChecked();
+    mItem->vref = ui->verfBox->currentIndex();
     //    mItem->macCheck = ui->guideCheck->isChecked()?1:0;
     //    mItem->temCheck = ui->temCheck->isChecked();
     Cfg::bulid()->setAddr(mItem->addr);
@@ -368,3 +366,9 @@ void Home_WorkWid::on_snEdit_textChanged(const QString &arg1)
     ui->snEdit->setClearButtonEnabled(1);
 }
 
+
+void Home_WorkWid::on_verfBox_currentIndexChanged(int index)
+{
+    mItem->vref = index;
+    Cfg::bulid()->write("vref", mItem->vref,"BusbarSys");
+}

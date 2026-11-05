@@ -4,6 +4,7 @@
 #include "dev_iprtu.h"
 #include "rk_serial.h"
 #include "ad_modbus.h"
+#include "yp_serial.h"
 
 class Dev_Source : public Dev_SiRtu
 {
@@ -20,9 +21,11 @@ protected slots:
     void initFunSlot();
     bool readRk9901();
     bool readSiPdu();
+    bool readYp2012();
 
 private:
     Rk_Serial *mRk;
+    Yp_Serial *mYp;
 
 };
 
